@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>岭南木韵 - 刻绘非遗时光</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Zhi+Mang+Xing&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --paper-color: #f5f0e1;
+            --wood-dark: #4a3728;
+            --accent-orange: #d97706;
+            --hui-pattern: rgba(74, 55, 40, 0.05);
+        }
+
+        body {
+            background-color: var(--paper-color);
+            color: var(--wood-dark);
+            font-family: 'Noto Serif SC', serif;
+            background-image: url('https://www.transparenttextures.com/patterns/handmade-paper.png');
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .calligraphy {
+            font-family: 'Zhi+Mang+Xing', cursive;
+        }
+
+        /* 核心效果：正片叠底过滤白底 */
+        .blend-img {
+            mix-blend-mode: multiply;
+            background: transparent !important;
+        }
+
+        /* 统一标题对齐高度 */
+        .section-header {
+            height: 64px;
+            display: flex;
+            align-items: center;
+            border-bottom: 2px solid rgba(74, 55, 40, 0.1);
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+
+        /* 统一内容展示高度，确保绝对水平对齐 */
+        .shelf-container {
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        /* 玻璃拟态卡片 */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 15px 35px rgba(74, 55, 40, 0.04);
+        }
+
+        /* 传统回纹边框装饰 */
+        .hui-border {
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 40L40 40L40 0L30 0L30 30L0 30L0 40ZM10 20L20 20L20 10L10 10L10 20Z' fill='%234a3728' fill-opacity='0.05'/%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- 全局背景艺术修饰 -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <!-- 顶部祥云 -->
+        <svg class="absolute -top-10 -left-10 w-[400px] opacity-10 text-wood-dark" viewBox="0 0 200 100">
+            <path d="M10,80 Q30,60 50,80 T90,80 T130,70 T170,85" fill="none" stroke="currentColor" stroke-width="0.5" />
+            <path d="M20,90 Q40,70 60,90 T100,90 T140,80 T180,95" fill="none" stroke="currentColor" stroke-width="0.5" />
+        </svg>
+    </div>
+
+    <!-- 导航栏 -->
+    <header class="container mx-auto px-10 py-10 flex items-center justify-between relative z-40">
+        <div class="flex items-center space-x-5">
+            <div class="w-16 h-16">
+                <img id="logo-img" src="logo.png" alt="Logo" class="w-full h-full object-contain blend-img">
+            </div>
+            <div>
+                <h1 class="text-3xl font-bold calligraphy tracking-tight">岭南木韵</h1>
+                <p class="text-[10px] uppercase tracking-[0.4em] opacity-30 font-bold">Lingnan Wood Rhyme</p>
+            </div>
+        </div>
+        
+        <nav class="hidden md:flex items-center space-x-12 text-sm tracking-widest">
+            <a href="#" class="text-orange-800 font-black border-b-2 border-orange-800 pb-1">首页</a>
+            <a href="#" class="hover:text-orange-700 transition-colors opacity-70 hover:opacity-100">关于我们</a>
+            <a href="#" class="hover:text-orange-700 transition-colors opacity-70 hover:opacity-100">木韵工坊</a>
+            <a href="#" class="hover:text-orange-700 transition-colors opacity-70 hover:opacity-100">文创产品</a>
+            <a href="#" class="hover:text-orange-700 transition-colors opacity-70 hover:opacity-100">新闻动态</a>
+            <a href="#" class="px-8 py-2 bg-wood-dark text-white rounded-full hover:bg-orange-900 transition-all shadow-lg">联系我们</a>
+        </nav>
+    </header>
+
+    <!-- 主视觉区 (Hero Banner) -->
+    <section class="container mx-auto px-6 mb-28">
+        <div class="relative rounded-[4rem] overflow-hidden min-h-[600px] flex items-center shadow-2xl border border-white/30">
+            <div class="absolute inset-0 z-0">
+                <img src="1.png" alt="Background" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-r from-white/90 via-white/40 to-transparent"></div>
+            </div>
+            
+            <div class="relative z-10 w-full md:w-1/2 ml-10 md:ml-28 p-14 rounded-[2.5rem] glass-panel border-l-8 border-orange-800/20">
+                <div class="flex items-center space-x-3 mb-6">
+                    <span class="h-[1px] w-8 bg-orange-800"></span>
+                    <span class="text-[10px] tracking-[0.5em] font-bold text-orange-800 uppercase">Lingnan Heritage</span>
+                </div>
+                <h2 class="text-6xl md:text-7xl font-bold leading-[1.15] mb-8 calligraphy text-stone-900">
+                    岭南木韵，<br>
+                    刻绘非遗时光
+                </h2>
+                <p class="text-xl text-stone-700 max-w-sm mb-12 leading-relaxed opacity-80">
+                    以木为载体，以匠心为笔触。让指尖流转的传统技艺，在当代审美中重获新生。
+                </p>
+                <div class="flex items-center space-x-8">
+                    <button class="bg-stone-900 text-white px-12 py-4 rounded-full text-xs font-bold tracking-widest hover:bg-orange-900 transition-all shadow-2xl flex items-center group">
+                        <span>探索千年技艺</span>
+                        <svg class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                    </button>
+                    <div class="w-14 h-14 border border-red-800 flex items-center justify-center p-1 rotate-3 opacity-40">
+                        <span class="text-[11px] font-bold text-red-800 text-center leading-tight">非遗<br>传承</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="absolute bottom-12 right-16 z-10 bg-white/95 backdrop-blur-md px-8 py-4 rounded-2xl shadow-2xl text-[10px] font-black border border-orange-100 tracking-[0.2em] flex items-center space-x-4">
+                <div class="w-2 h-2 bg-orange-600 rounded-full animate-ping"></div>
+                <span class="text-stone-800 uppercase">Traditional Craftsmanship Documented</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 内容板块 -->
+    <main class="container mx-auto px-10 pb-40 grid grid-cols-1 lg:grid-cols-3 gap-24 relative">
+        
+        <!-- 板块 壹: 木韵工坊 -->
+        <article class="flex flex-col">
+            <div class="section-header">
+                <span class="text-orange-800 font-bold text-xl calligraphy">壹.</span>
+                <h3 class="text-2xl font-bold tracking-tight ml-2">木韵工坊</h3>
+                <span class="text-[9px] opacity-20 uppercase tracking-[0.5em] ml-auto font-black">Workshop</span>
+            </div>
+            
+            <div class="shelf-container gap-4">
+                <div class="w-1/3 text-center group cursor-pointer">
+                    <div class="h-32 mb-4 relative">
+                        <img src="sket.png" alt="Sketch" class="w-full h-full object-contain blend-img group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <p class="text-[10px] opacity-40 font-black tracking-widest uppercase">Sketching</p>
+                </div>
+                <div class="w-1/3 text-center group cursor-pointer">
+                    <div class="h-32 mb-4 relative">
+                        <img src="exe.png" alt="Effort" class="w-full h-full object-contain blend-img group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <p class="text-[10px] opacity-40 font-black tracking-widest uppercase">Exerting</p>
+                </div>
+                <div class="w-1/3 text-center group cursor-pointer">
+                    <div class="h-32 mb-4 relative">
+                        <img src="crav.png" alt="Carving" class="w-full h-full object-contain blend-img group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <p class="text-[10px] opacity-40 font-black tracking-widest uppercase">Carving</p>
+                </div>
+            </div>
+            
+            <p class="text-sm leading-relaxed opacity-70 text-justify border-l-4 border-orange-100 pl-6 py-2">
+                溯源岭南木雕的精妙流程，从落墨构思到运刀打坯。每一道工序皆是匠心对木材灵魂的深度唤醒。
+            </p>
+        </article>
+
+        <!-- 板块 贰: 热门文创 (调整顺序：布袋主图在左) -->
+        <article class="flex flex-col">
+            <div class="section-header">
+                <span class="text-orange-800 font-bold text-xl calligraphy">贰.</span>
+                <h3 class="text-2xl font-bold tracking-tight ml-2">热门文创</h3>
+                <span class="text-[9px] opacity-20 uppercase tracking-[0.5em] ml-auto font-black">Lifestyle</span>
+            </div>
+            
+            <div class="shelf-container flex items-center gap-8">
+                <!-- 调整：文创3.png (布袋) 在左侧作为主图 -->
+                <div class="w-1/2 h-56 relative group">
+                    <img src="文创3.png" alt="Tote Bag" class="w-full h-full object-contain blend-img drop-shadow-2xl group-hover:-translate-y-2 transition-all duration-500">
+                </div>
+                <!-- 调整：文创1 (笔记本) 和 文创2 (徽章) 在右侧堆叠 -->
+                <div class="w-1/2 flex flex-col justify-between h-56 py-4">
+                    <img src="文创1.png" alt="Notebook" class="h-[45%] object-contain blend-img hover:scale-105 transition-transform">
+                    <img src="文创2.png" alt="Badge" class="h-[45%] object-contain blend-img hover:scale-105 transition-transform">
+                </div>
+            </div>
+            
+            <p class="text-sm leading-relaxed opacity-70 text-justify border-l-4 border-orange-100 pl-6 py-2">
+                非遗艺术的现代生活语境。无论是随行的布袋还是精致的木韵笔记，让艺术随手可得，让情怀时刻相伴。
+            </p>
+        </article>
+
+        <!-- 板块 叁: 品牌故事 (移除背景容器，保持透明) -->
+        <article class="flex flex-col">
+            <div class="section-header">
+                <span class="text-orange-800 font-bold text-xl calligraphy">叁.</span>
+                <h3 class="text-2xl font-bold tracking-tight ml-2">品牌故事</h3>
+                <span class="text-[9px] opacity-20 uppercase tracking-[0.5em] ml-auto font-black">Identity</span>
+            </div>
+            
+            <div class="shelf-container">
+                <!-- 调整：移除了背景色、边框和回纹装饰，仅保留布局容器 -->
+                <div class="w-full flex justify-between items-center relative">
+                    <div class="text-center w-1/3 group">
+                        <img src="front.png" alt="Front" class="w-16 h-16 mx-auto blend-img group-hover:scale-110 transition-transform duration-500">
+                        <p class="text-[8px] mt-4 opacity-30 font-black tracking-[0.3em]">FRONT</p>
+                    </div>
+                    <div class="text-center w-1/3 border-x border-wood-dark/5 px-4">
+                        <img src="side.png" alt="Side" class="w-16 h-16 mx-auto blend-img group-hover:scale-110 transition-transform duration-500">
+                        <p class="text-[8px] mt-4 opacity-30 font-black tracking-[0.3em]">SIDE</p>
+                    </div>
+                    <div class="text-center w-1/3 group">
+                        <img src="back.png" alt="Back" class="w-16 h-16 mx-auto blend-img group-hover:scale-110 transition-transform duration-500">
+                        <p class="text-[8px] mt-4 opacity-30 font-black tracking-[0.3em]">BACK</p>
+                    </div>
+                </div>
+            </div>
+            
+            <p class="text-sm leading-relaxed opacity-70 text-justify border-l-4 border-orange-100 pl-6 py-2 italic">
+                “岭南木韵”旨在通过现代设计，赋予传统木雕新的生命张力。让那些被岁月尘封的技艺，重回大众视野。
+            </p>
+        </article>
+
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-stone-900 text-stone-500 py-20 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-[1px] bg-white/5"></div>
+        <div class="container mx-auto px-10 flex flex-col md:flex-row justify-between items-center gap-16 relative z-10">
+            <div class="flex flex-col items-center md:items-start">
+                <h4 class="calligraphy text-4xl text-stone-100 mb-4">岭南木韵</h4>
+                <p class="text-[11px] opacity-40 tracking-[0.6em] font-bold">HERITAGE · CRAFT · LIFE</p>
+            </div>
+            <div class="flex space-x-16 text-[10px] font-black uppercase tracking-[0.5em]">
+                <a href="#" class="hover:text-orange-500 transition-colors">WeChat</a>
+                <a href="#" class="hover:text-orange-500 transition-colors">TikTok</a>
+                <a href="#" class="hover:text-orange-500 transition-colors">Pinterest</a>
+            </div>
+            <div class="flex items-center space-x-6">
+                <div class="text-right">
+                    <p class="text-[9px] opacity-20 uppercase font-black mb-1">Official Flagship</p>
+                    <p class="text-sm text-stone-300 font-bold">岭南木韵线上商城</p>
+                </div>
+                <div class="w-16 h-16 bg-stone-800 rounded-2xl flex items-center justify-center border border-stone-700 hover:border-orange-900 transition-colors cursor-pointer group">
+                    <svg class="w-6 h-6 text-stone-500 group-hover:text-orange-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 4L10.59 5.41L16.17 11H4V13H16.17L10.59 18.59L12 20L20 12L12 4Z"/></svg>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-0 left-0 w-full h-2 bg-gradient-to-r from-orange-900 to-red-900 opacity-50"></div>
+    </footer>
+
+</body>
+</html>
